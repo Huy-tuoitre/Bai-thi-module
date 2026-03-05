@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+</head>
+<body>
+<script>
+  let grade = Number(prompt("Nhập số điểm của học sinh: "));
+  function roundGrade(a) {
+    if (a > 0 || a <= 100) {
+      if (a >= 48) {
+          let nextMultipleOf5 = Math.ceil(a/5)*5;
+           if (nextMultipleOf5 - a < 3) {
+             return nextMultipleOf5 ;
+           } else {
+             return a;
+           }
+      } else {
+        return("Bạn đã trượt")
+      }
+    } else {
+      return("Điểm không hợp lệ")
+    }
+  }
+  alert("Kết quả là " + roundGrade(grade))
+</script>
+</body>
+</html>

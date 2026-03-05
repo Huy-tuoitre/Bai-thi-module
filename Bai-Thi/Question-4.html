@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <title>Quản Lý Bất Động Sản</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif; padding: 20px; background-color: #f9f9f9;
+        }
+        th, td { border: 1px solid #ddd; padding: 10px; text-align: left; }
+        th { background-color: #007bff; color: white; }
+        .form-group {
+            margin-bottom: 15px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>Thêm Khách Hàng Mới</h2>
+
+    <div class="form-group"><input type="text" id="maKH" placeholder="Nhập Mã khách hàng (*)"></div>
+    <div class="form-group"><input type="text" id="tenKH" placeholder="Nhập Tên khách hàng (*)"></div>
+    <div class="form-group"><input type="text" id="sdt" placeholder="Nhập Số điện thoại (*)"></div>
+    <div class="form-group"><input type="text" id="diaChi" placeholder="Nhập Địa chỉ"></div>
+    <div class="form-group"><input type="email" id="email" placeholder="Nhập Email"></div>
+    <button onclick="themKhachHang()">+ Thêm Khách Hàng</button>
+
+    <h2>Danh Sách Khách Hàng</h2>
+
+    <table>
+        <thead>
+        <tr>
+            <th>Mã KH</th>
+            <th>Tên Khách Hàng</th>
+            <th>Số Điện Thoại</th>
+            <th>Địa Chỉ</th>
+            <th>Email</th>
+        </tr>
+        </thead>
+        <tbody id="danhSachKH">
+        </tbody>
+    </table>
+</div>
+
+<script>
+    class KhachHang {
+        constructor(ma, ten, sdt, diaChi, email) {
+            this.ma = ma;
+            this.ten = ten;
+            this.sdt = sdt;
+            this.diaChi = diaChi;
+            this.email = email;
+        }
+    }
+
+    let mangKhachHang = [];
+
+
+    function themKhachHang() {
+        let ma = document.getElementById("maKH").value.trim();
+        let ten = document.getElementById("tenKH").value.trim();
+        let sdt = document.getElementById("sdt").value.trim();
+        let diaChi = document.getElementById("diaChi").value.trim();
+        let email = document.getElementById("email").value.trim();
+
+
+        if (ma === "" || ten === "" || sdt === "") {
+            alert("Vui lòng nhập đầy đủ Mã, Tên và Số điện thoại!");
+            return;
+        }
+
+
+        let khMoi = new KhachHang(ma, ten, sdt, diaChi, email);
+
+
+        mangKhachHang.push(khMoi);
+
+
+        document.getElementById("maKH").value = "";
+        document.getElementById("tenKH").value = "";
+        document.getElementById("sdt").value = "";
+        document.getElementById("diaChi").value = "";
+        document.getElementById("email").value = "";
+
+
+        hienThiDanhSach();
+    }
+
+
+    function hienThiDanhSach() {
+        let theBodyBang = document.getElementById("danhSachKH");
+        let noiDungHTML = "";
+
+        // Duyệt qua mảng và tạo các thẻ <tr>, <td> bằng Template Literal
+        for (let i = 0; i < mangKhachHang.length; i++) {
+            let kh = mangKhachHang[i];
+            noiDungHTML += `
+                <tr>
+                    <td>${kh.ma}</td>
+                    <td>${kh.ten}</td>
+                    <td>${kh.sdt}</td>
+                    <td>${kh.diaChi}</td>
+                    <td>${kh.email}</td>
+                </tr>
+            `;
+        }
+
+        theBodyBang.innerHTML = noiDungHTML;
+    }
+</script>
+</body>
+</html>

@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+</head>
+<body>
+<h2>Các cặp số của mảng chia hết cho k </h2>
+<script>
+    function solve() {
+
+        let n = prompt("Nhập dãy số muốn kiểm tra ( dãy số <= 50 và các số cách nhau dấu phẩy )");
+        let arr = n.split(",").map(Number);
+        let count = 0;
+        let resultPairs = [];
+        let k;
+        if (arr.length <= 50) {
+            k = Number(prompt("Nhập số nguyên dương"));
+
+            for (let i = 0; i < arr.length - 1; i++) {
+                for (let j = i + 1; j < arr.length; j++) {
+                    if ((arr[i] + arr[j]) % k === 0) {
+                        count++;
+                        resultPairs.push(`${arr[i]}, ${arr[j]} `);
+                    }
+                }
+            }
+        } else {
+            alert("Mảng không hợp lệ (vượt quá 50 phần tử).")
+        }
+        document.write("Mảng đã nhập là: " + arr + "</br>")
+        if (count > 0) {
+        document.write("Số lượng cặp có tổng chia hết cho " + k +" là: " + count);
+        } else {
+        document.write("Không có cặp số nào thỏa mãn")}
+    }
+
+    solve()
+</script>
+</body>
+</html>

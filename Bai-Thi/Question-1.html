@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title></title>
+</head>
+<body>
+<h2>Tính tổng các các phần tử có bội chung của 3 và 5</h2>
+<script>
+    let numbers = [15, 3, 5, 30, 10, 45, 20, 7, 60];
+    let commonMultiples = [];
+    let sum = 0;
+    for (let i = 0; i < numbers.length; i++) {
+        if (numbers[i] % 3 === 0 && numbers[i] % 5 === 0) {
+            commonMultiples.push(numbers[i]);
+            sum += numbers[i];
+        }
+    }
+    document.write("Các số là bội chung của 3 và 5 tìm thấy là: " + commonMultiples.join(", ") + "<br>");
+    document.write("Tổng là: " + sum);
+</script>
+</body>
+</html>
